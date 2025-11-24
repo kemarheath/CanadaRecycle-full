@@ -1,0 +1,31 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_statistic",
+  "info": {
+    "singularName": "site-statistic",
+    "pluralName": "site-statistics",
+    "displayName": "Site Statistics",
+    "description": "Overall site statistics for impact tracking"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "itemsRecycled": {
+      "type": "integer",
+      "default": 0,
+      "required": true
+    },
+    "vehiclesDonated": {
+      "type": "integer",
+      "default": 0,
+      "required": true
+    },
+    "co2Saved": {
+      "type": "integer",
+      "default": 0,
+      "required": true
+    }
+  }
+}

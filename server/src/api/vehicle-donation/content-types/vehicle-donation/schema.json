@@ -1,0 +1,103 @@
+{
+  "kind": "collectionType",
+  "collectionName": "vehicle_donations",
+  "info": {
+    "singularName": "vehicle-donation",
+    "pluralName": "vehicle-donations",
+    "displayName": "Vehicle Donation",
+    "description": "Vehicle donation requests"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "referenceId": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "scheduled", "picked-up", "processed", "cancelled"],
+      "default": "pending",
+      "required": true
+    },
+    "year": {
+      "type": "integer",
+      "required": true
+    },
+    "make": {
+      "type": "string",
+      "required": true
+    },
+    "model": {
+      "type": "string",
+      "required": true
+    },
+    "condition": {
+      "type": "enumeration",
+      "enum": [
+        "Running",
+        "Mechanical Issues",
+        "Body Damage",
+        "Not Running",
+        "Accident",
+        "Flood",
+        "Missing Parts",
+        "Scrap"
+      ],
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "address": {
+      "type": "string",
+      "required": true
+    },
+    "city": {
+      "type": "string",
+      "required": true
+    },
+    "province": {
+      "type": "string",
+      "required": true
+    },
+    "postalCode": {
+      "type": "string",
+      "required": true
+    },
+    "pickupDate": {
+      "type": "date",
+      "required": true
+    },
+    "pickupTimeSlot": {
+      "type": "enumeration",
+      "enum": [
+        "Morning (8am - 12pm)",
+        "Afternoon (12pm - 4pm)",
+        "Evening (4pm - 8pm)"
+      ],
+      "required": true
+    },
+    "aiImpactAnalysis": {
+      "type": "text"
+    },
+    "taxReceiptValue": {
+      "type": "decimal"
+    },
+    "taxReceiptIssued": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}

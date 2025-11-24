@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_electronics_items",
+  "info": {
+    "displayName": "Electronics Item",
+    "description": "An individual electronic device for recycling"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Smartphone",
+        "Tablet",
+        "Laptop",
+        "Desktop Computer",
+        "Monitor",
+        "Printer",
+        "TV (LED/LCD)",
+        "Game Console"
+      ],
+      "required": true
+    },
+    "brand": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "required": true
+    },
+    "condition": {
+      "type": "enumeration",
+      "enum": [
+        "Used - Good",
+        "Used - Poor",
+        "Broken / For Parts"
+      ],
+      "required": true
+    },
+    "age": {
+      "type": "integer",
+      "min": 0,
+      "required": true
+    },
+    "taxReceiptEligible": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

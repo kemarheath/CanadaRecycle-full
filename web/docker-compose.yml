@@ -1,0 +1,33 @@
+# Docker Compose for Vite + React + Nginx
+
+version: '3.8'
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3033:3033"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - appnet
+
+  pocketbase:
+    image: pocketbase/pocketbase:latest
+    ports:
+      - "8090:8090"
+    volumes:
+      - pb_data:/pb_data
+    networks:
+      - appnet
+    restart: unless-stopped
+
+networks:
+  appnet:
+    driver: bridge
+
+volumes:
+  pb_data:
+    driver: local

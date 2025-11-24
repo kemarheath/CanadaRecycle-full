@@ -1,0 +1,25 @@
+{
+  "name": "canada-recycle",
+  "version": "1.0.0",
+  "description": "Canada Recycle - Monorepo with Web Frontend and Strapi Backend",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../web && npm install",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "cd server && npm run develop",
+    "dev:web": "cd web && npm run dev",
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "cd server && npm run build",
+    "build:web": "cd web && npm run build",
+    "start": "concurrently \"npm run start:server\" \"npm run start:web\"",
+    "start:server": "cd server && npm run start",
+    "start:web": "cd web && npm run preview"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "server",
+    "web"
+  ]
+}

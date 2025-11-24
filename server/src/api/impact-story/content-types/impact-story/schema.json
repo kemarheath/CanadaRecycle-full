@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "impact_stories",
+  "info": {
+    "singularName": "impact-story",
+    "pluralName": "impact-stories",
+    "displayName": "Impact Story",
+    "description": "Community impact stories"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["Electronics", "Vehicle"],
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

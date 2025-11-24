@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "electronics_submissions",
+  "info": {
+    "singularName": "electronics-submission",
+    "pluralName": "electronics-submissions",
+    "displayName": "Electronics Submission",
+    "description": "Electronics recycling submission requests"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "submissionType": {
+      "type": "enumeration",
+      "enum": ["pickup", "dropoff"],
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "scheduled", "in-progress", "completed", "cancelled"],
+      "default": "pending",
+      "required": true
+    },
+    "referenceId": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "electronics.item",
+      "required": true
+    },
+    "impactData": {
+      "type": "component",
+      "repeatable": false,
+      "component": "impact.data"
+    },
+    "contactName": {
+      "type": "string"
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "province": {
+      "type": "string"
+    },
+    "postalCode": {
+      "type": "string"
+    },
+    "preferredDate": {
+      "type": "date"
+    },
+    "preferredTimeSlot": {
+      "type": "enumeration",
+      "enum": [
+        "Morning (8am - 12pm)",
+        "Afternoon (12pm - 4pm)",
+        "Evening (4pm - 8pm)"
+      ]
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}

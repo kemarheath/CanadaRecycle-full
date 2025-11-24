@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: canada-recycle-server
+    restart: unless-stopped
+    env_file: ./server/.env
+    environment:
+      NODE_ENV: production
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./server/config:/opt/app/config
+      - ./server/src:/opt/app/src
+      - ./server/public/uploads:/opt/app/public/uploads
+    networks:
+      - canada-recycle
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: canada-recycle-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    networks:
+      - canada-recycle
+
+networks:
+  canada-recycle:
+    driver: bridge

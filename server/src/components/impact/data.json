@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_impact_data",
+  "info": {
+    "displayName": "Impact Data",
+    "description": "Environmental impact metrics"
+  },
+  "options": {},
+  "attributes": {
+    "co2SavedKg": {
+      "type": "decimal",
+      "required": true
+    },
+    "preciousMetalsGrams": {
+      "type": "decimal",
+      "required": true
+    },
+    "toxicWastePreventedKg": {
+      "type": "decimal",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
