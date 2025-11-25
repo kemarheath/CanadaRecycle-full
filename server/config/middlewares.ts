@@ -18,7 +18,7 @@ export default [
   {
     name: 'strapi::cors',
     config: {
-      origin: ['http://localhost:5173', 'http://localhost:3000', 'http://localhost:4173'],
+      origin: ['http://localhost:5173', 'http://localhost:3000', 'http://localhost:4173', 'http://localhost:3033', 'http://localhost:3034'],
       credentials: true,
     },
   },

@@ -12,9 +12,10 @@ const RecycleForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState(1); // 1: List, 2: Impact, 3: Schedule, 4: Success
   const [dropoffLocations, setDropoffLocations] = useState<StrapiDropoffLocation[]>([]);
+  const [isLoadingLocations, setIsLoadingLocations] = useState(true);
 
   // Form State
-  const [newItem, setNewItem] = useState({ type: 'Smartphone', quantity: 1, condition: 'Used', age: 2, brand: '' });
+  const [newItem, setNewItem] = useState({ type: 'Smartphone', quantity: 1, condition: 'Used - Good', age: 2, brand: '' });
   const [pickupType, setPickupType] = useState<'pickup' | 'dropoff' | null>(null);
   const [contact, setContact] = useState({ name: '', email: '', phone: '' });
   const [address, setAddress] = useState({ street: '', city: '', province: '', postalCode: '' });
@@ -24,8 +25,15 @@ const RecycleForm: React.FC = () => {
   // Fetch drop-off locations on mount
   useEffect(() => {
     const fetchLocations = async () => {
-      const locations = await getDropoffLocations();
-      setDropoffLocations(locations);
+      try {
+        setIsLoadingLocations(true);
+        const locations = await getDropoffLocations();
+        setDropoffLocations(locations);
+      } catch (error) {
+        console.error('Failed to fetch locations:', error);
+      } finally {
+        setIsLoadingLocations(false);
+      }
     };
     fetchLocations();
   }, []);
@@ -629,8 +637,16 @@ const RecycleForm: React.FC = () => {
                {pickupType === 'dropoff' && (
                  <div className="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700 animate-fadeIn">
                    <h4 className="font-bold text-gray-800 dark:text-white mb-4">Nearby Locations</h4>
-                   {dropoffLocations.length === 0 ? (
-                     <p className="text-gray-500 dark:text-gray-400 text-sm">Loading locations...</p>
+                   {isLoadingLocations ? (
+                     <div className="flex items-center justify-center py-8 text-gray-500 dark:text-gray-400">
+                       <Loader2 className="animate-spin mr-2" size={20} />
+                       <span className="text-sm">Loading locations...</span>
+                     </div>
+                   ) : dropoffLocations.length === 0 ? (
+                     <div className="text-center py-8">
+                       <AlertCircle className="mx-auto mb-2 text-orange-500" size={24} />
+                       <p className="text-gray-600 dark:text-gray-400 text-sm">No locations found. Please try again later or contact support.</p>
+                     </div>
                    ) : (
                      <div className="space-y-3">
                        {dropoffLocations.map(loc => (

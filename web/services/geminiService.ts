@@ -6,9 +6,9 @@ let ai: GoogleGenAI | null = null;
 
 const getAI = () => {
   if (!ai) {
-    const apiKey = process.env.API_KEY;
-    if (!apiKey) {
-      console.warn("API_KEY not set. Gemini features will be limited.");
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!apiKey || apiKey === 'your_api_key_here') {
+      console.warn("VITE_GEMINI_API_KEY not set. Gemini features will be limited.");
       return null;
     }
     ai = new GoogleGenAI({ apiKey });

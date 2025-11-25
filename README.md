@@ -21,6 +21,18 @@ A full-stack application for electronics recycling in Canada, featuring a React 
 npm run install:all
 ```
 
+### Environment Setup
+
+**Web Frontend (.env in web/):**
+```bash
+cd web
+cp .env.example .env
+# Edit .env and add your Gemini API key (optional)
+```
+
+**Server Backend (.env in server/):**
+See `server/README.md` for Strapi configuration
+
 ### Run Development Servers
 ```bash
 npm run dev
@@ -90,6 +102,24 @@ Services:
 - [Web Documentation](./web/README.md)
 - [Strapi Setup Guide](./server/STRAPI_SETUP.md)
 - [Strapi Permissions Setup](./web/STRAPI_PERMISSIONS_SETUP.md)
+
+## Troubleshooting
+
+### CORS Errors
+If you see CORS errors in the browser console, ensure:
+1. Strapi is running on port 1337
+2. Your frontend port is listed in `server/config/middlewares.ts` under CORS origins
+3. Restart Strapi after changing CORS config
+
+### Dropoff Locations Not Loading
+- Check Strapi is running: `curl http://localhost:1337/api/dropoff-locations`
+- Verify CORS is configured for your frontend port
+- Check browser console for specific errors
+
+### Gemini API Features Not Working
+- Get an API key from [Google AI Studio](https://aistudio.google.com/apikey)
+- Add it to `web/.env` as `VITE_GEMINI_API_KEY=your_key_here`
+- Restart the dev server
 
 ## License
 
