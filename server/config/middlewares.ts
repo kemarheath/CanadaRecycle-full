@@ -18,7 +18,12 @@ export default [
   {
     name: 'strapi::cors',
     config: {
-      origin: ['http://localhost:5173', 'http://localhost:3000', 'http://localhost:4173', 'http://localhost:3033', 'http://localhost:3034'],
+      origin: ({ env }) => {
+        const allowedOrigins = env('CORS_ORIGINS', 'http://localhost:5173,http://localhost:3000,http://localhost:3033')
+          .split(',')
+          .map((origin: string) => origin.trim());
+        return allowedOrigins;
+      },
       credentials: true,
     },
   },
