@@ -1,4 +1,4 @@
-export default [
+export default ({ env }) => [
   'strapi::logger',
   'strapi::errors',
   {
@@ -18,12 +18,9 @@ export default [
   {
     name: 'strapi::cors',
     config: {
-      origin: ({ env }) => {
-        const allowedOrigins = env('CORS_ORIGINS', 'http://localhost:5173,http://localhost:3000,http://localhost:3033')
-          .split(',')
-          .map((origin: string) => origin.trim());
-        return allowedOrigins;
-      },
+      origin: env('CORS_ORIGINS', 'http://localhost:5173,http://localhost:3000,http://localhost:3033')
+        .split(',')
+        .map((origin: string) => origin.trim()),
       credentials: true,
     },
   },
